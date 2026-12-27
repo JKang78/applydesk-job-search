@@ -1,0 +1,33 @@
+name: Discover positions
+on:
+  schedule:
+    - cron: '2-59/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['search-config.json', 'discovery.js', 'core.js', 'automation/**', '.github/workflows/discovery.yml']
+permissions:
+  contents: write
+concurrency:
+  group: applydesk-discovery
+  cancel-in-progress: false
+jobs:
+  discover:
+    if: github.event.repository.private && github.ref_name == github.event.repository.default_branch && (github.event_name == 'workflow_dispatch' || vars.APPLYDESK_SCHEDULE_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check boards and update the matches branch
+        run: bash automation/publish.sh
+      - name: Apply to matching positions and record confirmations
+        if: ${{ vars.APPLYDESK_ENABLE_APPLICATIONS == 'true' && vars.APPLYDESK_PAUSED != 'true' }}
+        env:
+          APPLYDESK_PROFILE: ${{ secrets.APPLYDESK_PROFILE }}
+          APPLYDESK_CV_1: ${{ secrets.APPLYDESK_CV_1 }}
+          APPLYDESK_CV_2: ${{ secrets.APPLYDESK_CV_2 }}
+          APPLYDESK_CV_3: ${{ secrets.APPLYDESK_CV_3 }}
+          APPLYDESK_CV_4: ${{ secrets.APPLYDESK_CV_4 }}
+          APPLYDESK_ANSWERS: ${{ secrets.APPLYDESK_ANSWERS }}
+          APPLYDESK_REVISION: ${{ vars.APPLYDESK_REVISION }}
+        run: node automation/apply.mjs

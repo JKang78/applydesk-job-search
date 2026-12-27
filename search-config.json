@@ -1,0 +1,19 @@
+{
+  "boards": [
+    "greenhouse:thebrattlegroup",
+    "greenhouse:charlesriverassociates",
+    "greenhouse:centerforstrategicandinternationalstudiesinc",
+    "greenhouse:quberesearchandtechnologies",
+    "greenhouse:tenstorrentuniversity",
+    "lever:okanagan"
+  ],
+  "titles": [
+    "intern",
+    "internship",
+    "research assistant",
+    "analyst"
+  ],
+  "prefer": [],
+  "exclude": [],
+  "locations": []
+}

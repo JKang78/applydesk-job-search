@@ -1,0 +1,15 @@
+
+.env
+.env.*
+!.env.example
+*.pdf
+node_modules/
+applications.json
+applications.md
+matches.json
+matches.md
+profile.json
+answers.json
+*.pem
+*.log
+.DS_Store
